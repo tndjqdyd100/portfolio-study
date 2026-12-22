@@ -7,6 +7,8 @@
   --color-accent: #2e2e2e; /* 마우스 올린 버튼 배경, 푸터 위에 선 */
   --color-muted-foreground: #a3a3a3; /* 보조 글자 */
   --color-border: #4f4f4f; /* 테두리 */
+  --color-meta-foregruound: #b3b3b3; /* 작업 개수 같은 정보 글자 */
+  --color-card: #212121; /* 카드 창 바탕*/
 }
 
 @theme inline {
