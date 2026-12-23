@@ -3,7 +3,7 @@ import { profile } from "@/data/profile";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-10 border-t border-accent px-4 py-10 lg:mt 12.5 lg:px-12">
+    <footer className="mt-10 border-t border-accent px-4 py-10 lg:mt-12.5 lg:px-12">
       <ul
         className="flex flex-wrap gap-x-6 gap-y-2 text-base leading-tight text-muted-foreground
       lg:text-lg"

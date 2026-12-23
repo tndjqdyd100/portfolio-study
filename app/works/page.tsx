@@ -20,7 +20,7 @@ export default async function WorksPage({ searchParams }: PageProps<"/works">) {
 
       <CategoryTabs current={current} />
 
-      <p className="text-bas leading-tight text-meta-foregruound lg:text-lg">
+      <p className="text-base leading-tight text-meta-foregruound lg:text-lg">
         <span className="font-bold text-primary text-xl">{visible.length}</span>{" "}
         개 작업
       </p>
