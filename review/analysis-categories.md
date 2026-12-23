@@ -4,7 +4,7 @@
 
 id는 URL과 작품을 연결하는 값이고 label은 방문자가 읽는 이름입니다. 배열 순서는 헤더와 탭의 표시 순서에 영향을 줍니다.
 
-**함께 읽기**  [app/works/page.tsx](analysis-page.md) · [components/category-tabs.tsx](analysis-category-tabs.md) · [components/site-header.tsx](analysis-site-header.md) · [data/works.ts](analysis-works.md)
+**함께 읽기** [app/works/page.tsx](analysis-page.md) · [components/category-tabs.tsx](analysis-category-tabs.md) · [components/site-header.tsx](analysis-site-header.md) · [data/works.ts](analysis-works.md)
 
 ## 원본에 주석 달기
 

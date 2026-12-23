@@ -5,6 +5,7 @@ import { categories } from "@/data/categories";
 import { HeaderNav, HeaderNavFallback } from "./header-nav";
 import { Suspense } from "react";
 import { MobileMenu } from "./mobile-menu";
+import { SearchDialog } from "./search-dialog";
 
 // 메뉴 다섯 개 — 분야 세 개 + 전체 작업 + 소개
 
@@ -37,7 +38,11 @@ export function SiteHeader() {
             <HeaderNav items={navItems} />
           </Suspense>
         </nav>
-        <MobileMenu items={navItems} />
+
+        <div className="ml-auto flex items-center gap-3 sm:gap-5">
+          <SearchDialog />
+          <MobileMenu items={navItems} />
+        </div>
       </div>
     </header>
   );

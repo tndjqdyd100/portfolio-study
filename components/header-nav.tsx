@@ -23,7 +23,7 @@ export function HeaderNav({ items }: HeaderNavProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const query = searchParams.toString();
-  const currentHref = query ? "${pathname}?${query}" : pathname;
+  const currentHref = query ? `${pathname}?${query}` : pathname;
   return <NavList items={items} currentHref={currentHref}></NavList>;
 }
 
