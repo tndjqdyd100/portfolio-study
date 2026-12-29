@@ -11,6 +11,7 @@
   --color-meta-foregruound: #b3b3b3; /* 작업 개수 같은 정보 글자 */
   --color-faint-foreground: #6e6e6e; /* 입력칸 안내 글 */
   --color-card: #212121; /* 카드 창 바탕*/
+  --color-subtitle: #00bc7d;
 }
 
 @theme inline {
