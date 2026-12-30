@@ -28,7 +28,7 @@ export function SiteHeader() {
         <Link
           href="/"
           className="
-        shrink-0 text-2xl font-black uppercase italic tracking-tight text-primary"
+        shrink-0 text-2xl font-black uppercase italic tracking-tight text-primary lg:pl-8"
         >
           {profile.siteName}
         </Link>

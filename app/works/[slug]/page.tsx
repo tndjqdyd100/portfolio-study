@@ -1,6 +1,7 @@
+import { CopyLinkButton } from "@/components/copy-link-button";
 import { categories } from "@/data/categories";
 import { getPublishedworks } from "@/data/works";
-import { LayoutGrid } from "lucide-react";
+import { LayoutGrid, Mail, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -53,7 +54,7 @@ export default async function WorkDetailPage({
         <div className="flex flex-col gap-8 px-4 pt-25.5 pb-14 lg:flex-row lg:items-center lg:gap-16 lg:px-12 lg:pt-31.5 lg:pb-20">
           {/* 미리보기 : 그림 위에 소리 없는 영상 */}
           <div
-            className={`relative shrink-0 self-center overflow-hidden rounded-md bg-card shadow-2xl shadow-background lg:order-last ${previewSize}`}
+            className={`relative shrink-0 self-center overflow-hidden rounded-md bg-card shadow-2xl shadow-background lg:order-last lg:mx-auto ${previewSize}`}
           >
             <Image
               src={isDetailPage ? work.poster.src : work.backdrop.src}
@@ -75,7 +76,8 @@ export default async function WorkDetailPage({
               />
             )}
           </div>
-          <div className="flex max-w-2xl flex-col gap-5">
+
+          <div className="flex max-w-2xl flex-col gap-5 lg:pl-8">
             <p className="text-sm leading-tight font-bold">
               <Link
                 href={`/works?category=${work.category}`}
@@ -113,6 +115,28 @@ export default async function WorkDetailPage({
             </ul>
             <p className="text-base leading-tight lg:text-lg">{work.summary}</p>
 
+            {/*버튼 모음*/}
+
+            <div className="mt-2 flex flex-wrap items-center gap-6">
+              <button
+                type="button"
+                className="flex h-16 min-w-56 items-center justify-center gap-2.5 rounded-full bg-foreground px-8 text-base text-background transition-colors cursor-pointer hover:bg-foreground/80 lg:text-lg font-bold"
+              >
+                <Play className="size-5 fill-current" />
+                {isDetailPage ? "페이지 보기" : "영상 보기"}
+              </button>
+              <div className="flex items-center gap-4 ">
+                <CopyLinkButton />
+                <button
+                  type="button"
+                  className="flex flex-col min-w-14 items-center gap-1.5 text-sm leading-tight text-foreground/80 transition-colors cursor-pointer hover:text-foreground"
+                >
+                  <Mail />
+                  문의하기
+                </button>
+              </div>
+            </div>
+
             <div className="mt-2 flex flex-col gap-1.5 text-base leading-tight lg:text-lg">
               <div className="flex gap-4">
                 <span className="w-16 shrink-0 text-subtitle">역할</span>
@@ -132,10 +156,10 @@ export default async function WorkDetailPage({
       {/* 작업 이야기 - section 작업 이야기 영역 , h2 작업 이야기 */}
 
       <section className="mt-10 px-4 lg:mt-12.5 lg:px-12">
-        <h2 className="text-xl leading-normal font-bold lg:text-2xl">
+        <h2 className="text-xl leading-normal font-bold lg:text-2xl lg:pl-8">
           작업 이야기
         </h2>
-        <div className="mt-4 grid gap-2.5 md:grid-cols-3">
+        <div className="mt-4 grid gap-2.5 md:grid-cols-3 lg:pl-8">
           {work.description.split("\n\n").map((paragraph) => {
             const [label, body] = paragraph.split(": ");
 
