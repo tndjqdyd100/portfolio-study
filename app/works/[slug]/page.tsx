@@ -36,6 +36,8 @@ export default async function WorkDetailPage({
 
   return (
     <article>
+      {/*배경, 미리보기 영상*/}
+
       <div className="relative isolate overflow-hidden">
         {/* 배경: 흐린 그림 위에 검정 그라데이션 1장 또는 2장 */}
         <Image
@@ -98,11 +100,11 @@ export default async function WorkDetailPage({
               {work.title}
             </h1>
 
-            <ul className="flex flex-wrap gap-1.5">
+            <ul className="flex flex-wrap gap-2.5">
               {chips.map((chip) => (
                 <li
                   key={chip}
-                  className="rounded-sm border border-primary/90 px-2 py-0.5 text-sm
+                  className="rounded-sm border border-primary px-2 py-0.5 text-sm
             leading-tight text-foreground/70 tabular-nums"
                 >
                   {chip}
@@ -126,6 +128,31 @@ export default async function WorkDetailPage({
           </div>
         </div>
       </div>
+
+      {/* 작업 이야기 - section 작업 이야기 영역 , h2 작업 이야기 */}
+
+      <section className="mt-10 px-4 lg:mt-12.5 lg:px-12">
+        <h2 className="text-xl leading-normal font-bold lg:text-2xl">
+          작업 이야기
+        </h2>
+        <div className="mt-4 grid gap-2.5 md:grid-cols-3">
+          {work.description.split("\n\n").map((paragraph) => {
+            const [label, body] = paragraph.split(": ");
+
+            return (
+              <div
+                key={label}
+                className="flex flex-col gap-2 rounded-md  bg-card p-6"
+              >
+                <p className="text-lg leading-tight font-bold text-primary">
+                  {label}
+                </p>
+                <p className="leading-relaxed">{body}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
     </article>
   );
 }
