@@ -4,6 +4,7 @@ import { getPublishedworks } from "@/data/works";
 import { LayoutGrid, Mail, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 // 미리 만들어 둘 주소 목록: 공개한 작업 마다 하나씩
 export function generateStaticParams() {
@@ -15,11 +16,13 @@ export default async function WorkDetailPage({
 }: PageProps<"/works/[slug]">) {
   const { slug } = await params;
   const work = getPublishedworks().find((item) => item.slug === slug);
-  if (!work) return null;
+  if (!work) return notFound();
 
   const category = categories.find((item) => item.id === work.category);
 
   const video = work.media.find((item) => item.type !== "image");
+  const images = work.media.filter((item) => item.type === "image");
+
   const chips = [
     category?.label,
     work.duration,
@@ -177,6 +180,29 @@ export default async function WorkDetailPage({
           })}
         </div>
       </section>
+
+      {/* 긴 상세페이지: 여러 장으로 나눈 그림을 틈 없이 붙임 */}
+      {isDetailPage && (
+        <section className="mt-12.5 px-4 lg:px-12 2xl:px-16 lg:mt-25">
+          <h2 className="text-center text-xl leading-normal font-bold lg:text-2xl">
+            상세페이지 전체{" "}
+            <span className="text-primary">{images.length}장</span>
+          </h2>
+          <div className="mt-4 max-w-215 overflow-hidden mx-auto">
+            {images.map((image) => (
+              <Image
+                key={image.src}
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                sizes="(width >=900px) 860px, 100vw"
+                className="h-auto w-full"
+              />
+            ))}
+          </div>
+        </section>
+      )}
     </article>
   );
 }
